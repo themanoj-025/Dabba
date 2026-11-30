@@ -34,7 +34,8 @@ router = APIRouter(prefix="/restaurants", tags=["restaurants"])
 async def list_restaurants(
     request: Request,
     limit: int = Query(50, ge=1, le=200, description="Max results"),
-    offset: int = Query(0, ge=0, description="Pagination offset"),
+    # Cap the offset: SQLite rejects binds above 2**63-1 with OverflowError.
+    offset: int = Query(0, ge=0, le=1_000_000, description="Pagination offset"),
     db: Session = Depends(get_db_generator),
 ) -> RestaurantListResponse:
     """List all restaurants from the database (paginated).
