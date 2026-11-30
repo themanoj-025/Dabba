@@ -112,6 +112,7 @@ def create_health_router(
     prefix: str = "",
     checks: Mapping[str, Callable[[], Any]] | None = None,
     timeout: float = 2.0,
+    include_liveness: bool = True,
 ) -> Any:
     """Build a FastAPI router with liveness + readiness probes.
 
@@ -121,7 +122,8 @@ def create_health_router(
                                      probe passes, 503 otherwise
 
     ``checks`` maps dependency name -> probe callable. Pass ``{}`` or None
-    for a liveness-only router.
+    for a liveness-only router. Set ``include_liveness=False`` when the app
+    already owns ``GET {prefix}/health`` (avoids a duplicate OpenAPI path).
     """
     if APIRouter is None:  # pragma: no cover
         raise ImportError(
@@ -131,12 +133,18 @@ def create_health_router(
 
     router = APIRouter(prefix=prefix, tags=["health"])
 
-    @router.get("/health", summary="Liveness probe")
-    async def liveness() -> dict[str, str]:
-        """Always returns 200 while the process is alive (Docker/k8s liveness)."""
-        return ok_payload()
+    if include_liveness:
 
-    @router.get("/health/ready", summary="Readiness probe")
+        @router.get("/health", summary="Liveness probe")
+        async def liveness() -> dict[str, str]:
+            """Always returns 200 while the process is alive (Docker/k8s liveness)."""
+            return ok_payload()
+
+    @router.get(
+        "/health/ready",
+        summary="Readiness probe",
+        responses={503: {"description": "One or more dependencies are down"}},
+    )
     async def readiness(response: Response) -> dict[str, Any]:
         """200 only when every configured dependency is healthy (k8s readiness)."""
         deps = list((checks or {}).items())

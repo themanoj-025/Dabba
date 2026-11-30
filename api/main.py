@@ -30,6 +30,7 @@ from typing import Any, cast
 
 from fastapi import APIRouter, Depends, FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import PlainTextResponse
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
@@ -237,14 +238,14 @@ async def startup() -> None:
 
 
 # ─── Metrics (no auth) ───────────────────────────────────────────────
-@app.get("/metrics")
+@app.get("/metrics", response_class=PlainTextResponse)
 async def metrics() -> Response:
     """Prometheus metrics endpoint — no auth required.
 
     Returns metrics in Prometheus text format for scraping by
     Prometheus or Grafana.
     """
-    return Response(
+    return PlainTextResponse(
         content=metrics_endpoint(),
         media_type="text/plain; version=0.0.4; charset=utf-8",
     )
@@ -284,13 +285,14 @@ def _state_loaded(name: str):
 
 # Canonical readiness router (api/health.py is synced from
 # shared/aegis_common/health.py):
-#   GET /health        — liveness (the bespoke /health above wins on path)
+#   GET /health        — owned by the bespoke route above
 #   GET /health/ready  — readiness, 503 until both models are loaded
 app.include_router(
     create_health_router(
         checks={
             "hybrid_recommender": _state_loaded("hybrid_recommender"),
             "eta_model": _state_loaded("eta_model"),
-        }
+        },
+        include_liveness=False,
     )
 )
