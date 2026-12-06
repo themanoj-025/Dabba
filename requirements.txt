@@ -39,7 +39,7 @@ PyJWT>=2.15.1,<3.0
 streamlit>=1.67.0,<2.0
 
 # Visualization
-plotly>=7.1.0,<8.0
+plotly>=7.2.0,<8.0
 matplotlib>=3.11.2,<4.0
 folium>=1.0.0,<2.0
 seaborn>=0.13,<1.0
