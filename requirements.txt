@@ -56,7 +56,7 @@ pytest-cov>=7.1.0,<8.0
 
 # Linting / Formatting
 ruff>=0.17.6,<1.0
-black>=26.10.1,<27.0
+black>=26.12.0,<27.0
 isort>=9.0.2,<10.0
 
 # Kaggle API (for dataset download)
