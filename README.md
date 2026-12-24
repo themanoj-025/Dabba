@@ -1,5 +1,12 @@
 # Dabba
 
+<p align="center">
+  <a href="./brag-output/brag-readme.mp4">
+    <img src="./brag-output/teaser.gif" alt="Dabba launch video preview" width="100%" />
+  </a>
+</p>
+
+
 [![CI](https://img.shields.io/github/actions/workflow/status/themanoj-025/Dabba/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/themanoj-025/Dabba/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg?style=flat-square)](https://www.python.org/)
