@@ -78,8 +78,6 @@ sentiment nuance, and transit reliability.
 ---
 
 ## Screenshots
-
-<!-- TODO[L2-01]: Capture dashboard visuals from running Streamlit instance -->
 > *Interactive restaurant ranking, delivery ETA confidence intervals, and food concierge chat interface.*
 
 ---
@@ -126,13 +124,15 @@ flowchart TD
     end
 ```
 
+_Diagram summary: Visual representation of the component flow documented in this section (refer to surrounding headings and text for the full plain-text breakdown)._
+
 ### Architectural Highlights
 
 - **`src/dabba/`**: Clean library architecture decoupling feature extraction,
   database access, training pipelines, and observability.
 - **State-Managed FastAPI**: Model weights and caches load during application
   lifespan into `app.state` and inject through FastAPI `Depends()`.
-- **Fail-Safe Caching**: Redis client seamlessly degrades to in-memory `fakeredis`
+- **Fail-Safe Caching**: Redis client directly degrades to in-memory `fakeredis`
   if external cache instances are unreachable.
 
 ---
