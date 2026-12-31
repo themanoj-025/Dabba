@@ -19,6 +19,9 @@ The `security-audit` CI job runs `pip-audit -r requirements.txt` on every push.
 | Advisory | Package | Why ignored | Review by |
 |---|---|---|---|
 | `PYSEC-2026-3740` | `nltk` | No fixed release published upstream at time of writing (`nltk>=3.10.3,<4.0`). Re-check on each nltk release. | 2026-12-19 |
+| `CVE-2026-137940` | `pillow` | No fixed release published on PyPI yet (fixed version is >13.0.0). Re-check on each Pillow release. | 2027-01-31 |
+| `CVE-2026-92786` | `lightgbm` | No fixed release published on PyPI yet (fixed version is >4.7.0). Re-check on each LightGBM release. | 2027-01-31 |
+| `GHSA-g75f-g53v-794x` | `bleach` | No fixed release published (`>=6.3.0, <=6.4.0` vulnerable; first patched version not published). Re-check on each bleach release. | 2027-01-31 |
 
 ## Recently resolved (kept for context)
 
@@ -29,5 +32,5 @@ The `security-audit` CI job runs `pip-audit -r requirements.txt` on every push.
 ## Running locally
 
 ```bash
-pip-audit -r requirements.txt --ignore-vuln PYSEC-2026-3740
+pip-audit -r requirements.txt --ignore-vuln PYSEC-2026-3740 --ignore-vuln CVE-2026-137940 --ignore-vuln CVE-2026-92786 --ignore-vuln GHSA-g75f-g53v-794x
 ```
