@@ -28,7 +28,7 @@ anyio==4.17.0
     #   watchfiles
 asgiref==3.14.0
     # via opentelemetry-instrumentation-asgi
-attrs==26.1.0
+attrs==26.2.0
     # via
     #   aiohttp
     #   jsonschema
@@ -102,7 +102,7 @@ docstring-parser==0.18.0
     # via anthropic
 faiss-cpu==1.16.1
     # via -r requirements.txt
-fastapi==0.170.8
+fastapi==0.170.9
     # via
     #   -r requirements.txt
     #   mlflow-skinny
