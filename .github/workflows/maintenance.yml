@@ -33,7 +33,9 @@ jobs:
         run: pip install pip-audit
 
       - name: Audit dependencies for vulnerabilities
-        run: pip-audit -r requirements.txt --desc on
+        # Match ci.yml: ignore advisories that have no patched release yet.
+        # TODO: remove the ignore flags once patched releases are published.
+        run: pip-audit -r requirements.txt --desc on --ignore-vuln PYSEC-2026-3740 --ignore-vuln CVE-2026-137940 --ignore-vuln CVE-2026-92786 --ignore-vuln GHSA-g75f-g53v-794x
 
   dependency-review:
     runs-on: ubuntu-latest
