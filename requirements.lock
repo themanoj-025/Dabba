@@ -102,7 +102,7 @@ docstring-parser==0.18.0
     # via anthropic
 faiss-cpu==1.16.0
     # via -r requirements.txt
-fastapi==0.168.1
+fastapi==0.168.5
     # via
     #   -r requirements.txt
     #   mlflow-skinny
