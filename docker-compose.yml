@@ -13,7 +13,7 @@ services:
     environment:
       - DABBA_LOG_LEVEL=INFO
       - DABBA_MLFLOW_TRACKING_URI=http://mlflow:5000
-      - DABBA_DATABASE_URL=postgresql://dabba:dabba@postgres:5432/dabba
+      - DABBA_DATABASE_URL=postgresql://dabba:${POSTGRES_PASSWORD:-dabba}@postgres:5432/dabba
       - DABBA_REDIS_URL=redis://redis:6379/0
       # Uncomment to enable API key authentication:
       # - DABBA_API_KEY=${DABBA_API_KEY:-}
@@ -46,7 +46,7 @@ services:
     environment:
       - DABBA_LOG_LEVEL=INFO
       - DABBA_MLFLOW_TRACKING_URI=http://mlflow:5000
-      - DABBA_DATABASE_URL=postgresql://dabba:dabba@postgres:5432/dabba
+      - DABBA_DATABASE_URL=postgresql://dabba:${POSTGRES_PASSWORD:-dabba}@postgres:5432/dabba
       - DABBA_REDIS_URL=redis://redis:6379/0
     depends_on:
       api:
@@ -84,7 +84,7 @@ services:
     image: postgres:16-alpine
     environment:
       POSTGRES_USER: dabba
-      POSTGRES_PASSWORD: dabba
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dabba}
       POSTGRES_DB: dabba
     ports:
       - "5432:5432"
