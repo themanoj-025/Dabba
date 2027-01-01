@@ -52,6 +52,9 @@ RUN chmod +x docker/entrypoint.sh
 # Port for uvicorn
 EXPOSE 8000
 
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+    CMD curl -f http://localhost:8000/health || exit 1
+
 # Default command — run migrations then start uvicorn
 ENTRYPOINT ["./docker/entrypoint.sh"]
 CMD []
